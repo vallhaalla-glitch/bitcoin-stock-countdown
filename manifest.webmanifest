@@ -1,0 +1,11 @@
+{
+  "name": "Bitcoin Halving Countdown",
+  "short_name": "BTC Countdown",
+  "description": "Countdown zum nächsten Bitcoin-Halving bei Block 1.050.000.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "lang": "de"
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Countdown zum nächsten Bitcoin-Halving bei Block 1.050.000.">
+  <title>Bitcoin Halving Countdown</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root { color-scheme: dark; --bg:#101827; --panel:#1b2940; --gold:#f5b942; --muted:#b9c4d5; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+      font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:#fff;
+      background:radial-gradient(circle at top,#263b59,var(--bg) 65%); }
+    main { width:min(680px,100%); text-align:center; background:var(--panel);
+      border:1px solid #354761; border-radius:24px; padding:clamp(24px,5vw,44px);
+      box-shadow:0 18px 55px #0006; }
+    .bitcoin { font-size:52px; color:var(--gold); line-height:1; }
+    h1 { margin:16px 0 8px; font-size:clamp(27px,5vw,40px); }
+    .sub { color:var(--muted); margin:0 0 28px; }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:24px 0; }
+    .tile { background:#111c2d; border:1px solid #354761; border-radius:14px; padding:18px 6px; }
+    .number { display:block; color:var(--gold); font-size:clamp(28px,6vw,44px); font-weight:750; font-variant-numeric:tabular-nums; }
+    .label { color:var(--muted); font-size:13px; }
+    .info { margin-top:24px; padding:16px; border-radius:14px; background:#111c2d; color:var(--muted); line-height:1.6; }
+    .info strong { color:#fff; }
+    #status { min-height:24px; color:var(--muted); font-size:14px; margin-top:18px; }
+    button { margin-top:18px; padding:11px 18px; border:0; border-radius:10px; background:var(--gold);
+      color:#182235; font-weight:700; cursor:pointer; }
+    @media(max-width:420px) { .grid { grid-template-columns:repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="bitcoin">₿</div>
+  <h1>Bitcoin Halving Countdown</h1>
+  <p class="sub">Die Zeit bis zum nächsten Bitcoin-Halving</p>
+  <div class="grid" aria-live="polite">
+    <div class="tile"><span class="number" id="days">—</span><span class="label">Tage</span></div>
+    <div class="tile"><span class="number" id="hours">—</span><span class="label">Stunden</span></div>
+    <div class="tile"><span class="number" id="minutes">—</span><span class="label">Minuten</span></div>
+    <div class="tile"><span class="number" id="seconds">—</span><span class="label">Sekunden</span></div>
+  </div>
+  <div class="info">
+    <div>Aktuelle Blockhöhe: <strong id="height">wird geladen …</strong></div>
+    <div>Ziel-Blockhöhe: <strong>1.050.000</strong></div>
+    <div>Verbleibende Blöcke: <strong id="remaining">—</strong></div>
+    <div>Geschätzter Termin: <strong id="date">wird berechnet …</strong></div>
+  </div>
+  <div id="status">Verbindung zur Bitcoin-Blockchain wird hergestellt …</div>
+  <button id="refresh" type="button">Jetzt aktualisieren</button>
+  <p class="label">Der Termin ist eine Schätzung. Ein Block entsteht nicht immer exakt alle zehn Minuten.</p>
+</main>
+<script>
+(() => {
+  const TARGET = 1050000;
+  const API = "https://mempool.space/api/blocks/tip/height";
+  let targetTime = null;
+  const el = id => document.getElementById(id);
+  const germanDate = new Intl.DateTimeFormat("de-DE", {
+    dateStyle: "long", timeStyle: "short", timeZone: "Europe/Berlin"
+  });
+
+  function render() {
+    if (!targetTime) return;
+    let seconds = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
+    const days = Math.floor(seconds / 86400); seconds %= 86400;
+    const hours = Math.floor(seconds / 3600); seconds %= 3600;
+    const minutes = Math.floor(seconds / 60); seconds %= 60;
+    el("days").textContent = days.toLocaleString("de-DE");
+    el("hours").textContent = String(hours).padStart(2, "0");
+    el("minutes").textContent = String(minutes).padStart(2, "0");
+    el("seconds").textContent = String(seconds).padStart(2, "0");
+  }
+
+  async function update() {
+    el("status").textContent = "Aktuelle Bitcoin-Blockhöhe wird abgefragt …";
+    try {
+      const response = await fetch(API, { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const height = Number((await response.text()).trim());
+      if (!Number.isFinite(height) || height <= 0) throw new Error("Ungültige Blockhöhe");
+      const remaining = Math.max(0, TARGET - height);
+      el("height").textContent = height.toLocaleString("de-DE");
+      el("remaining").textContent = remaining.toLocaleString("de-DE");
+      targetTime = Date.now() + remaining * 10 * 60 * 1000;
+      el("date").textContent = remaining === 0 ? "Ziel-Blockhöhe erreicht" : germanDate.format(new Date(targetTime));
+      el("status").textContent = "Live-Daten erfolgreich geladen. Letzte Aktualisierung: " +
+        new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin" });
+      render();
+    } catch (error) {
+      el("status").textContent = "Live-Daten gerade nicht erreichbar. Bitte Internetverbindung prüfen und erneut versuchen.";
+      if (!targetTime) el("date").textContent = "Zurzeit nicht verfügbar";
+    }
+  }
+  el("refresh").addEventListener("click", update);
+  update();
+  setInterval(render, 1000);
+  setInterval(update, 5 * 60 * 1000);
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>
