@@ -1,107 +1,71 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Countdown zum nächsten Bitcoin-Halving bei Block 1.050.000.">
-  <title>Bitcoin Halving Countdown</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <style>
-    :root { color-scheme: dark; --bg:#101827; --panel:#1b2940; --gold:#f5b942; --muted:#b9c4d5; }
-    * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-      font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:#fff;
-      background:radial-gradient(circle at top,#263b59,var(--bg) 65%); }
-    main { width:min(680px,100%); text-align:center; background:var(--panel);
-      border:1px solid #354761; border-radius:24px; padding:clamp(24px,5vw,44px);
-      box-shadow:0 18px 55px #0006; }
-    .bitcoin { font-size:52px; color:var(--gold); line-height:1; }
-    h1 { margin:16px 0 8px; font-size:clamp(27px,5vw,40px); }
-    .sub { color:var(--muted); margin:0 0 28px; }
-    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:24px 0; }
-    .tile { background:#111c2d; border:1px solid #354761; border-radius:14px; padding:18px 6px; }
-    .number { display:block; color:var(--gold); font-size:clamp(28px,6vw,44px); font-weight:750; font-variant-numeric:tabular-nums; }
-    .label { color:var(--muted); font-size:13px; }
-    .info { margin-top:24px; padding:16px; border-radius:14px; background:#111c2d; color:var(--muted); line-height:1.6; }
-    .info strong { color:#fff; }
-    #status { min-height:24px; color:var(--muted); font-size:14px; margin-top:18px; }
-    button { margin-top:18px; padding:11px 18px; border:0; border-radius:10px; background:var(--gold);
-      color:#182235; font-weight:700; cursor:pointer; }
-    @media(max-width:420px) { .grid { grid-template-columns:repeat(2,1fr); } }
-  </style>
-</head>
-<body>
-<main>
-  <div class="bitcoin">₿</div>
-  <h1>Bitcoin Halving Countdown</h1>
-  <p class="sub">Die Zeit bis zum nächsten Bitcoin-Halving</p>
-  <div class="grid" aria-live="polite">
-    <div class="tile"><span class="number" id="days">—</span><span class="label">Tage</span></div>
-    <div class="tile"><span class="number" id="hours">—</span><span class="label">Stunden</span></div>
-    <div class="tile"><span class="number" id="minutes">—</span><span class="label">Minuten</span></div>
-    <div class="tile"><span class="number" id="seconds">—</span><span class="label">Sekunden</span></div>
-  </div>
-  <div class="info">
-    <div>Aktuelle Blockhöhe: <strong id="height">wird geladen …</strong></div>
-    <div>Ziel-Blockhöhe: <strong>1.050.000</strong></div>
-    <div>Verbleibende Blöcke: <strong id="remaining">—</strong></div>
-    <div>Geschätzter Termin: <strong id="date">wird berechnet …</strong></div>
-  </div>
-  <div id="status">Verbindung zur Bitcoin-Blockchain wird hergestellt …</div>
-  <button id="refresh" type="button">Jetzt aktualisieren</button>
-  <p class="label">Der Termin ist eine Schätzung. Ein Block entsteht nicht immer exakt alle zehn Minuten.</p>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16"><meta name="description" content="New York Stock Market Countdown">
+<link rel="manifest" href="manifest.webmanifest"><title>BTC • Wall Street Countdown</title>
+<style>
+:root{color-scheme:dark;--gold:#f4bd55;--muted:#9aa6b8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 25%,#273348 0,#111a2a 35%,#080c14 75%);color:#f7f8fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px;overflow-x:hidden}
+body:before{content:"₿";position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);font-size:min(105vw,780px);font-weight:900;color:#f4bd55;opacity:.055;pointer-events:none}
+main{width:min(100%,620px);position:relative;background:linear-gradient(145deg,#182337eF,#0b111dee);border:1px solid #d8a94d55;border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 90px #0009;text-align:center}
+.kicker{letter-spacing:.22em;color:var(--gold);font-size:.75rem;font-weight:700}.logo{font-size:3rem;color:var(--gold);text-shadow:0 0 30px #f4bd5566;margin:12px 0 0}
+h1{font-size:clamp(1.6rem,6vw,2.5rem);margin:4px 0 6px} .sub{color:var(--muted);margin:0 0 24px}
+.status{display:inline-block;border:1px solid #ffffff25;border-radius:999px;padding:8px 16px;font-weight:800;letter-spacing:.08em;margin-bottom:22px}
+.status.open{color:#7de0a0;background:#1a553533;border-color:#7de0a055}.status.closed{color:#f5c56b;background:#72501f33;border-color:#f5c56b55}
+.clock{font-size:1rem;color:#dce4f2;margin-bottom:20px}.clock strong{color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0}
+.unit{background:#080e19;border:1px solid #ffffff13;border-radius:15px;padding:16px 4px}.num{display:block;font-size:clamp(1.7rem,7vw,2.6rem);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold)}.label{font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.target{color:#dce4f2;font-size:.95rem;margin:16px 0 24px}.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.panel{background:#ffffff08;border:1px solid #ffffff14;border-radius:15px;padding:15px}.panel small{display:block;color:var(--muted);margin-bottom:6px}.panel b{font-size:1.05rem}
+footer{color:#8995a8;font-size:.72rem;line-height:1.5;margin-top:22px}
+@media(max-width:420px){.grid{gap:6px}.unit{padding:13px 2px}.panels{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="kicker">BITCOIN • WALL STREET</div><div class="logo">₿</div>
+<h1>New York Market</h1><p class="sub">Dein Börsen-Countdown</p>
+<div id="status" class="status closed">MARKET CLOSED</div>
+<div class="clock">New York: <strong id="nyclock">--:--:--</strong> <span id="nydate"></span></div>
+<div class="grid" aria-label="Countdown">
+<div class="unit"><span class="num" id="days">00</span><span class="label">Tage</span></div>
+<div class="unit"><span class="num" id="hours">00</span><span class="label">Stunden</span></div>
+<div class="unit"><span class="num" id="mins">00</span><span class="label">Minuten</span></div>
+<div class="unit"><span class="num" id="secs">00</span><span class="label">Sekunden</span></div>
+</div>
+<div id="target" class="target">Berechne nächsten Handelstermin …</div>
+<div class="panels">
+<div class="panel"><small>Öffnung · New York</small><b>09:30 ET</b></div>
+<div class="panel"><small>Schließung · New York</small><b>16:00 ET</b></div>
+<div class="panel"><small>Öffnung · Deutschland</small><b id="localopen">--:--</b></div>
+<div class="panel"><small>Schließung · Deutschland</small><b id="localclose">--:--</b></div>
+</div>
+<footer>Reguläre Handelszeiten der NYSE/Nasdaq. Zeitzonen werden automatisch angepasst. Feiertage sind berücksichtigt; außerplanmäßige Börsenschließungen und verkürzte Handelstage können abweichen. Keine Anlageberatung.</footer>
 </main>
 <script>
-(() => {
-  const TARGET = 1050000;
-  const API = "https://mempool.space/api/blocks/tip/height";
-  let targetTime = null;
-  const el = id => document.getElementById(id);
-  const germanDate = new Intl.DateTimeFormat("de-DE", {
-    dateStyle: "long", timeStyle: "short", timeZone: "Europe/Berlin"
-  });
-
-  function render() {
-    if (!targetTime) return;
-    let seconds = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
-    const days = Math.floor(seconds / 86400); seconds %= 86400;
-    const hours = Math.floor(seconds / 3600); seconds %= 3600;
-    const minutes = Math.floor(seconds / 60); seconds %= 60;
-    el("days").textContent = days.toLocaleString("de-DE");
-    el("hours").textContent = String(hours).padStart(2, "0");
-    el("minutes").textContent = String(minutes).padStart(2, "0");
-    el("seconds").textContent = String(seconds).padStart(2, "0");
-  }
-
-  async function update() {
-    el("status").textContent = "Aktuelle Bitcoin-Blockhöhe wird abgefragt …";
-    try {
-      const response = await fetch(API, { cache: "no-store" });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const height = Number((await response.text()).trim());
-      if (!Number.isFinite(height) || height <= 0) throw new Error("Ungültige Blockhöhe");
-      const remaining = Math.max(0, TARGET - height);
-      el("height").textContent = height.toLocaleString("de-DE");
-      el("remaining").textContent = remaining.toLocaleString("de-DE");
-      targetTime = Date.now() + remaining * 10 * 60 * 1000;
-      el("date").textContent = remaining === 0 ? "Ziel-Blockhöhe erreicht" : germanDate.format(new Date(targetTime));
-      el("status").textContent = "Live-Daten erfolgreich geladen. Letzte Aktualisierung: " +
-        new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin" });
-      render();
-    } catch (error) {
-      el("status").textContent = "Live-Daten gerade nicht erreichbar. Bitte Internetverbindung prüfen und erneut versuchen.";
-      if (!targetTime) el("date").textContent = "Zurzeit nicht verfügbar";
-    }
-  }
-  el("refresh").addEventListener("click", update);
-  update();
-  setInterval(render, 1000);
-  setInterval(update, 5 * 60 * 1000);
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-  }
-})();
-</script>
-</body>
-</html>
+const NY='America/New_York', DE='Europe/Berlin';
+const fmt=(d,tz,opts)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,...opts}).format(d);
+function parts(d,tz){let p=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(d);let o={};p.forEach(x=>o[x.type]=+x.value);return o}
+function localInstant(y,m,day,h,min,tz){let guess=Date.UTC(y,m-1,day,h,min);for(let i=0;i<4;i++){let p=parts(new Date(guess),tz);let represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);guess+=Date.UTC(y,m-1,day,h,min)-represented;}return new Date(guess)}
+function nthWeekday(y,m,w,n){let d=new Date(Date.UTC(y,m-1,1));return 1+((w-d.getUTCDay()+7)%7)+(n-1)*7}
+function lastWeekday(y,m,w){let d=new Date(Date.UTC(y,m,0));return d.getUTCDate()-((d.getUTCDay()-w+7)%7)}
+function easter(y){let a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return {month,day}}
+function holidays(y){let s=new Set();const add=(m,d)=>s.add(`${y}-${m}-${d}`);add(1,1);add(1,nthWeekday(y,1,1,3));add(2,nthWeekday(y,2,1,3));let e=easter(y);let good=new Date(Date.UTC(y,e.month-1,e.day-2));add(good.getUTCMonth()+1,good.getUTCDate());add(5,lastWeekday(y,5,1));add(7,4);add(9,nthWeekday(y,9,1,1));add(11,nthWeekday(y,11,4,4));add(12,25);return s}
+function key(y,m,d){return `${y}-${m}-${d}`}
+function isHoliday(y,m,d){let set=holidays(y);if(set.has(key(y,m,d)))return true;
+ // Fixed-date holidays observed on adjacent weekday
+ for(let [mm,dd] of [[1,1],[6,19],[7,4],[12,25]]){let dt=new Date(Date.UTC(y,mm-1,dd));let wd=dt.getUTCDay();let obs=wd===6?new Date(dt.getTime()-86400000):wd===0?new Date(dt.getTime()+86400000):dt;if(obs.getUTCMonth()+1===m&&obs.getUTCDate()===d)return true}
+ return false}
+function isTradingDay(d){let p=parts(d,NY),wd=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay();return wd!==0&&wd!==6&&!isHoliday(p.year,p.month,p.day)}
+function sessionFor(d){let p=parts(d,NY);return {open:localInstant(p.year,p.month,p.day,9,30,NY),close:localInstant(p.year,p.month,p.day,16,0,NY)}}
+function nextEvent(now){for(let i=0;i<15;i++){let d=new Date(now.getTime()+i*86400000);if(!isTradingDay(d))continue;let s=sessionFor(d);if(now<s.open)return {date:s.open,type:'OPEN'};if(now<s.close)return {date:s.close,type:'CLOSE'}}return {date:new Date(now.getTime()+86400000),type:'OPEN'}}
+function tick(){let now=new Date(),p=parts(now,NY),wd=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay(),trading=isTradingDay(now),s=trading?sessionFor(now):null,open=!!(s&&now>=s.open&&now<s.close),ev=nextEvent(now),diff=Math.max(0,ev.date-now),total=Math.floor(diff/1000);
+ document.getElementById('nyclock').textContent=fmt(now,NY,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+ document.getElementById('nydate').textContent=fmt(now,NY,{weekday:'short',month:'short',day:'numeric'});
+ let st=document.getElementById('status');st.textContent=open?'MARKET OPEN':'MARKET CLOSED';st.className='status '+(open?'open':'closed');
+ document.getElementById('days').textContent=String(Math.floor(total/86400)).padStart(2,'0');document.getElementById('hours').textContent=String(Math.floor(total%86400/3600)).padStart(2,'0');document.getElementById('mins').textContent=String(Math.floor(total%3600/60)).padStart(2,'0');document.getElementById('secs').textContent=String(total%60).padStart(2,'0');
+ document.getElementById('target').textContent=(ev.type==='OPEN'?'Nächste Öffnung':'Börsenschluss')+': '+fmt(ev.date,NY,{weekday:'long',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' New Yorker Zeit';
+ document.getElementById('localopen').textContent=fmt(s?s.open:ev.type==='OPEN'?ev.date:nextEvent(new Date(ev.date.getTime()+1000)).date,DE,{hour:'2-digit',minute:'2-digit',hour12:false})+' Uhr';
+ document.getElementById('localclose').textContent=fmt(s?s.close:ev.type==='CLOSE'?ev.date:sessionFor(ev.date).close,DE,{hour:'2-digit',minute:'2-digit',hour12:false})+' Uhr';
+}
+tick();setInterval(tick,1000);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
